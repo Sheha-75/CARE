@@ -1,6 +1,11 @@
 import axios, { AxiosResponse } from 'axios';
 
-export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:8080' });
+const rawApiUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:8080';
+const baseURL = rawApiUrl.startsWith('http://') || rawApiUrl.startsWith('https://')
+  ? rawApiUrl
+  : `https://${rawApiUrl}`;
+
+export const api = axios.create({ baseURL });
 
 api.interceptors.request.use((c) => {
   const t = sessionStorage.getItem('care_token');
