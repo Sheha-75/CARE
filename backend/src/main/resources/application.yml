@@ -1,16 +1,16 @@
 spring:
   application.name: care-backend
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/care}
-    username: ${DB_USER:care}
-    password: ${DB_PASSWORD:care}
+    url: ${DB_URL:jdbc:postgresql://${PGHOST:localhost}:${PGPORT:5432}/${PGDATABASE:care}}
+    username: ${DB_USER:${PGUSER:care}}
+    password: ${DB_PASSWORD:${PGPASSWORD:care}}
   jpa:
     hibernate.ddl-auto: update   # switch to Flyway migrations + 'validate' before production
     open-in-view: false
   servlet.multipart:
     max-file-size: 50MB
     max-request-size: 55MB
-server.port: 8080
+server.port: ${PORT:8080}
 care:
   jwt:
     secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}

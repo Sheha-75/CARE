@@ -45,7 +45,7 @@ public class SecurityConfig {
 
     @Bean CorsConfigurationSource corsConfigurationSource(@Value("${care.cors.origins}") String origins) {
         CorsConfiguration c = new CorsConfiguration();
-        c.setAllowedOrigins(List.of(origins.split(",")));
+        c.setAllowedOriginPatterns(java.util.Arrays.stream(origins.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList());
         c.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         c.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         c.setExposedHeaders(List.of("Content-Disposition"));
