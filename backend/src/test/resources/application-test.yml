@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:care;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa.hibernate.ddl-auto: create-drop
+care:
+  storage.dir: ${java.io.tmpdir}/care-test-evidence
+  storage.encryption-key: QUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUE=
+  admin.password: TestAdmin!2026
+  seed-demo: false

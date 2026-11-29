@@ -1,0 +1,8 @@
+2026-09-15 09:10:00 sshd[2211]: Failed password for admin from 203.0.113.45 port 51122 ssh2
+2026-09-15 09:11:00 sshd[2214]: Failed password for admin from 203.0.113.45 port 51130 ssh2
+2026-09-15 09:12:00 sshd[2219]: Failed password for admin from 203.0.113.45 port 51141 ssh2
+2026-09-15 09:13:00 sshd[2222]: Authentication failure for admin from 203.0.113.45
+2026-09-15 09:14:00 sshd[2230]: Accepted password for admin from 203.0.113.45 port 51160 ssh2
+2026-09-15 09:15:00 fileserver: housekeeping job finished
+2026-09-15 09:16:00 AV: Malware alert - ransomware dropper detected in C:\Users\admin\Downloads\invoice.exe
+2026-09-15 09:20:00 fileserver: Unauthorised bulk download of /finance/donors by admin

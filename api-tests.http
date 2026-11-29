@@ -1,0 +1,31 @@
+### Manual API checks (VS Code "REST Client" or IntelliJ HTTP client). Set the token from the login response.
+@host = http://localhost:8080
+@token = PASTE_TOKEN_HERE
+
+### Health
+GET {{host}}/actuator/health
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "username": "admin", "password": "YOUR_ADMIN_PASSWORD" }
+
+### Create investigation
+POST {{host}}/api/investigations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Suspicious logins on file server", "severity": "HIGH", "scenario": "CREDENTIAL_THEFT" }
+
+### Reconstruction (replace 1 with your case id)
+GET {{host}}/api/reconstruction/case/1
+Authorization: Bearer {{token}}
+
+### Summary
+GET {{host}}/api/summary/case/1
+Authorization: Bearer {{token}}
+
+### Governance mapping
+GET {{host}}/api/governance/controls
+Authorization: Bearer {{token}}

@@ -1,0 +1,32 @@
+spring:
+  application.name: care-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/care}
+    username: ${DB_USER:care}
+    password: ${DB_PASSWORD:care}
+  jpa:
+    hibernate.ddl-auto: update   # switch to Flyway migrations + 'validate' before production
+    open-in-view: false
+  servlet.multipart:
+    max-file-size: 50MB
+    max-request-size: 55MB
+server.port: 8080
+care:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+    expiration-minutes: 120
+  storage.dir: ${EVIDENCE_DIR:./evidence-store}
+  storage.encryption-key: ${EVIDENCE_KEY:}   # base64 of 32 random bytes (openssl rand -base64 32); empty = no encryption (dev only)
+  retention.default-days: 1095
+  seed-demo: ${SEED_DEMO:false}
+  cors.origins: ${CORS_ORIGINS:http://localhost:5173}
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:ChangeMe!2026}
+springdoc:
+  api-docs.enabled: ${SWAGGER_ENABLED:false}
+  swagger-ui.enabled: ${SWAGGER_ENABLED:false}
+management:
+  endpoints.web.exposure.include: health
+  endpoint.health.probes.enabled: true
+logging.pattern.level: "%5p [%X{requestId:-}]"

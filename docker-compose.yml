@@ -1,0 +1,71 @@
+# CARE Platform — Docker Compose
+# Quick start: cp .env.example .env && docker compose up --build
+# The app will be available at http://localhost:3000 (frontend) and http://localhost:8080 (backend API)
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: care
+      POSTGRES_USER: care
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-Care_Dev_2026!}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U care -d care"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/care
+      DB_USER: care
+      DB_PASSWORD: ${DB_PASSWORD:-Care_Dev_2026!}
+      JWT_SECRET: ${JWT_SECRET:-care-dev-secret-change-this-in-production-32chars}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMe!2026}
+      EVIDENCE_KEY: ${EVIDENCE_KEY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
+      JAVA_OPTS: "-Xms256m -Xmx512m"
+    volumes:
+      - evidence:/evidence-store
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/actuator/health/liveness || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: "http://localhost:8080"
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:
+    name: care_pgdata
+  evidence:
+    name: care_evidence
